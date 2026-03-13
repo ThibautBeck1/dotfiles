@@ -1,0 +1,15 @@
+// Place your key bindings in this file to override the defaults
+[
+    {
+
+  "key": "ctrl+shift+t",
+  "command": "runCommands",
+  "args": {
+    "commands": [
+      "workbench.action.createTerminalEditor",
+      "workbench.action.moveEditorToNewWindow"
+    ]
+  },
+  "when": "terminalFocus && !isAuxiliaryWindowFocused"
+}   
+]
