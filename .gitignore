@@ -17,3 +17,6 @@ secrets*
 # Orca installs and refreshes its own skills on each machine; keep them local
 skills/orca-*/
 skills/orchestration/
+# Claude Code manages these itself
+skills/.trash/
+skills/synced/
