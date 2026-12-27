@@ -13,3 +13,7 @@ Thumbs.db
 *.pem
 secrets*
 *.local.json
+
+# Orca installs and refreshes its own skills on each machine; keep them local
+skills/orca-*/
+skills/orchestration/
