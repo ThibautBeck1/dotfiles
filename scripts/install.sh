@@ -51,7 +51,7 @@ if ! ls "$FONTS"/HackNerdFont-* >/dev/null 2>&1; then
     unzip -qo "$tmp/Hack.zip" 'HackNerdFont-*.ttf' -d "$FONTS"; rm -rf "$tmp"
   fi
 fi
-(( MAC || DRY )) || ! command -v fc-cache >/dev/null || fc-cache -f "$FONTS" >/dev/null
+(( MAC || DRY )) || ! command -v fc-cache >/dev/null || fc-cache -f "$FONTS" >/dev/null 2>&1 || true
 
 # --- Symlinks
 link "$REPO/instructions/GLOBAL.md" "$HOME/.claude/GLOBAL.md"
