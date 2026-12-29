@@ -8,7 +8,7 @@ description: Write emails, messages, posts and proposals in the owner's own voic
 Text written with this skill must read as if I wrote it myself on a good day: clear, confident, specific, with a point of view.
 
 ## Before writing
-1. Read `voice.md` in this folder: my real examples and preferences. Match them over anything below.
+1. Read `language.md` (strict language rules) and `voice.md` in this folder: my real examples and preferences. Match them over anything below.
 2. Know the one thing the reader should do or believe after reading. If unclear, ask me in one line.
 3. Write in the recipient's language (Dutch, English, French...) and match their formality.
 

@@ -1,7 +1,6 @@
 # Warm-lead templates
 
-Starting points, not scripts: fill the [brackets] from the contact note, cut what doesn't fit, keep one ask.
-Pick by situation and channel. Product line to reuse:
+Examples of the level I want, not scripts. Use one if it fits, adapt it, or write something better. Decide yourself whether a message is appropriate at all. Product line to reuse:
 > Voor het fruitbedrijf van mijn ouders bouwde ik al een urenregistratie met voorbereiding van de uitbetalingen voor seizoenarbeiders, en software die het printen van etiketten automatiseert.
 
 ---
