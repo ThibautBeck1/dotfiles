@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Re-apply dotfiles after every pull (new links, fonts, extensions).
+exec "$(git rev-parse --show-toplevel)/scripts/install.sh"

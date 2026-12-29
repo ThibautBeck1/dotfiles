@@ -20,3 +20,7 @@ skills/orchestration/
 # Claude Code manages these itself
 skills/.trash/
 skills/synced/
+
+# Shell history can contain secrets
+.zsh_history
+.bash_history

@@ -5,8 +5,9 @@ set -euo pipefail
 REPO="${AGENT_DOTFILES:-$HOME/agent-dotfiles}"
 LOCK="${TMPDIR:-/tmp}/agent-dotfiles-sync.lock"
 
-exec 9>"$LOCK"
-flock -n 9 || { echo "sync already running"; exit 0; }
+# mkdir is atomic on macOS and Linux (flock is missing on macOS)
+mkdir "$LOCK" 2>/dev/null || { echo "sync already running"; exit 0; }
+trap 'rmdir "$LOCK"' EXIT
 
 cd "$REPO"
 if [[ -n "$(git status --porcelain)" ]]; then

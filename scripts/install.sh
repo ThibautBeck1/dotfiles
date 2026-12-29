@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Idempotent symlink installer. Usage: install.sh [--dry-run]
+# One installer for macOS and Linux: shell tools, fonts, symlinks, VS Code.
+# Idempotent, so it also runs after every git pull (.githooks/post-merge).
+# Usage: install.sh [--dry-run]
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -24,6 +26,34 @@ link() {
   echo "link   $dst -> $src"; run ln -s "$src" "$dst"
 }
 
+MAC=0; [[ "$(uname)" == Darwin ]] && MAC=1
+
+# --- Shell: oh-my-zsh, powerlevel10k, plugins (only cloned when missing)
+clone() { [[ -d "$2" ]] || { echo "clone  $1"; run git clone -q --depth=1 "$1" "$2"; }; }
+clone https://github.com/ohmyzsh/ohmyzsh.git                   "$HOME/.oh-my-zsh"
+CUSTOM="$HOME/.oh-my-zsh/custom"
+clone https://github.com/romkatv/powerlevel10k.git             "$CUSTOM/themes/powerlevel10k"
+clone https://github.com/zsh-users/zsh-autosuggestions.git     "$CUSTOM/plugins/zsh-autosuggestions"
+clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$CUSTOM/plugins/zsh-syntax-highlighting"
+
+# --- Fonts: MesloLGS NF (terminal), Hack Nerd Font (VS Code)
+if (( MAC )); then FONTS="$HOME/Library/Fonts"; else FONTS="$HOME/.local/share/fonts"; fi
+run mkdir -p "$FONTS"
+for style in Regular Bold Italic "Bold Italic"; do
+  f="MesloLGS NF $style.ttf"
+  [[ -f "$FONTS/$f" ]] || { echo "font   $f"; run curl -fsSL -o "$FONTS/$f" "https://github.com/romkatv/powerlevel10k-media/raw/master/${f// /%20}"; }
+done
+if ! ls "$FONTS"/HackNerdFont-* >/dev/null 2>&1; then
+  echo "font   Hack Nerd Font"
+  if (( ! DRY )); then
+    tmp="$(mktemp -d)"
+    curl -fsSL -o "$tmp/Hack.zip" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip
+    unzip -qo "$tmp/Hack.zip" 'HackNerdFont-*.ttf' -d "$FONTS"; rm -rf "$tmp"
+  fi
+fi
+(( MAC || DRY )) || ! command -v fc-cache >/dev/null || fc-cache -f "$FONTS" >/dev/null
+
+# --- Symlinks
 link "$REPO/instructions/GLOBAL.md" "$HOME/.claude/GLOBAL.md"
 link "$REPO/skills"                 "$HOME/.claude/skills"
 link "$REPO/agents"                 "$HOME/.claude/agents"
@@ -32,3 +62,20 @@ link "$REPO/instructions/GLOBAL.md" "$HOME/.codex/AGENTS.md"    # Codex global r
 link "$REPO/skills"                 "$HOME/.agents/skills"   # Codex + skills.sh
 link "$REPO/skills"                 "$HOME/.gemini/antigravity/skills"
 link "$REPO/context"                "$HOME/.agent-context"
+link "$REPO/shell/zshrc"            "$HOME/.zshrc"
+link "$REPO/shell/p10k.zsh"         "$HOME/.p10k.zsh"
+
+if (( MAC )); then VSC="$HOME/Library/Application Support/Code/User"; else VSC="$HOME/.config/Code/User"; fi
+link "$REPO/vscode/settings.json"   "$VSC/settings.json"
+link "$REPO/vscode/keybindings.json" "$VSC/keybindings.json"
+
+# --- VS Code extensions (installs only the missing ones; never uninstalls)
+if command -v code >/dev/null; then
+  have="$(code --list-extensions | tr A-Z a-z)"
+  while read -r ext; do
+    [[ -n "$ext" ]] && ! grep -qx "$(tr A-Z a-z <<<"$ext")" <<<"$have" && { echo "ext    $ext"; run code --install-extension "$ext" >/dev/null; }
+  done < "$REPO/vscode/extensions.txt"
+fi
+
+# --- Run this script again after every pull
+run git -C "$REPO" config core.hooksPath .githooks
