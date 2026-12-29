@@ -27,7 +27,8 @@ link() {
 link "$REPO/instructions/GLOBAL.md" "$HOME/.claude/GLOBAL.md"
 link "$REPO/skills"                 "$HOME/.claude/skills"
 link "$REPO/agents"                 "$HOME/.claude/agents"
-link "$REPO/instructions/GLOBAL.md" "$HOME/.gemini/GLOBAL.md"
+link "$REPO/instructions/GLOBAL.md" "$HOME/.gemini/GEMINI.md"   # Antigravity/Gemini global rules
+link "$REPO/instructions/GLOBAL.md" "$HOME/.codex/AGENTS.md"    # Codex global rules
 link "$REPO/skills"                 "$HOME/.agents/skills"   # Codex + skills.sh
 link "$REPO/skills"                 "$HOME/.gemini/antigravity/skills"
 link "$REPO/context"                "$HOME/.agent-context"
