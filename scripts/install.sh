@@ -54,14 +54,6 @@ fi
 (( MAC || DRY )) || ! command -v fc-cache >/dev/null || fc-cache -f "$FONTS" >/dev/null 2>&1 || true
 
 # --- Symlinks
-link "$REPO/instructions/GLOBAL.md" "$HOME/.claude/GLOBAL.md"
-link "$REPO/skills"                 "$HOME/.claude/skills"
-link "$REPO/agents"                 "$HOME/.claude/agents"
-link "$REPO/instructions/GLOBAL.md" "$HOME/.gemini/GEMINI.md"   # Antigravity/Gemini global rules
-link "$REPO/instructions/GLOBAL.md" "$HOME/.codex/AGENTS.md"    # Codex global rules
-link "$REPO/skills"                 "$HOME/.agents/skills"   # Codex + skills.sh
-link "$REPO/skills"                 "$HOME/.gemini/antigravity/skills"
-link "$REPO/context"                "$HOME/.agent-context"
 link "$REPO/shell/zshrc"            "$HOME/.zshrc"
 link "$REPO/shell/p10k.zsh"         "$HOME/.p10k.zsh"
 

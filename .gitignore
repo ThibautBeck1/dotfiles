@@ -14,12 +14,6 @@ Thumbs.db
 secrets*
 *.local.json
 
-# Orca installs and refreshes its own skills on each machine; keep them local
-skills/orca-*/
-skills/orchestration/
-# Claude Code manages these itself
-skills/.trash/
-skills/synced/
 
 # Shell history can contain secrets
 .zsh_history
