@@ -20,6 +20,9 @@ Voice and rules: follow `write-like-me` (and its `voice.md`). This skill adds th
 - **Channel**: WhatsApp (short, 4-6 lines), LinkedIn (max ~120 words), or email (subject line, max ~180 words).
 - **Language and tone**: Dutch for Belgian contacts. Formal "u" by default. "je" for parents' friends who offered help. Flemish "ge/u" and casual for family (e.g. uncles). Follow the note if it says otherwise.
 
+## Templates
+- Start from the closest template in `templates.md` (WhatsApp W1-W6, email M1-M6, LinkedIn L1), then tune it to the contact note.
+
 ## 3. Structure
 1. Greeting + who I am through the connection: "Dag Carl, ik ben Thibaut Beck, de zoon van Geert en Micheline."
 2. The reason I'm writing now, referring to what they said or asked ("U vertelde mijn ouders dat...", "In november spraken we af om in januari...").
